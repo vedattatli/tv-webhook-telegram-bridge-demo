@@ -1,0 +1,18 @@
+services:
+  bridge:
+    build: .
+    ports:
+      - "8000:8000"
+    # Telegram credentials are OPTIONAL.
+    # - If TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID are set (via a local .env file
+    #   in this folder, or your shell), the bridge sends Telegram messages.
+    # - If they are empty or unset, the bridge runs in DRY-RUN mode (logs only).
+    # Docker Compose auto-loads a .env file here if present, but does not require
+    # one, so `docker compose up --build` works out of the box.
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+    # Persist logs to the host so they survive container restarts.
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped

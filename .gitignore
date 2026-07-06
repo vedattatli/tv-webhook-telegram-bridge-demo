@@ -1,0 +1,12 @@
+# Secrets
+.env
+
+# Logs (keep the directory, ignore the log files)
+logs/*.log
+!logs/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
